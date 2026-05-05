@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m py_compile /home/yzbzzc/code/bigdata/config.py)",
+      "Bash(python3 -m py_compile /home/yzbzzc/code/bigdata/utils.py)",
+      "Bash(python3 -m py_compile /home/yzbzzc/code/bigdata/data/dataset.py)",
+      "Bash(python3 -m py_compile /home/yzbzzc/code/bigdata/models/classifiers.py)",
+      "Bash(python3 -m py_compile /home/yzbzzc/code/bigdata/models/regressors.py)",
+      "Bash(pip install *)",
+      "Bash(python3 -m pip --version)",
+      "Bash(apt-get update *)",
+      "Bash(apt-get install *)",
+      "Bash(python3 -c \"import sklearn; print\\('sklearn:', sklearn.__version__\\)\")",
+      "Bash(python3 -c \"import numpy; print\\('numpy:', numpy.__version__\\)\")",
+      "Bash(python3 -c \"import pandas; print\\('pandas:', pandas.__version__\\)\")",
+      "Bash(python3 -c \"import xgboost; print\\('xgboost:', xgboost.__version__\\)\")",
+      "Bash(python3 -c \"import lightgbm; print\\('lightgbm:', lightgbm.__version__\\)\")",
+      "Bash(python3 -m pip install --break-system-packages numpy pandas scikit-learn xgboost lightgbm matplotlib seaborn scipy joblib imbalanced-learn)"
+    ]
+  }
+}
