@@ -406,19 +406,31 @@ def plot_residuals(results_list: list):
 
 
 def plot_regression_metrics(summary_df: pd.DataFrame):
-    """绘制回归模型指标对比柱状图"""
-    metrics = ['MSE', 'RMSE', 'MAE']
+    """绘制回归模型指标对比柱状图（MSE 单独一个子图，RMSE/MAE 共享另一个）"""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
+
+    # 左子图：MSE
+    sns.barplot(data=summary_df, x='模型', y='MSE', ax=ax1,
+                color=sns.color_palette('Set2')[0])
+    ax1.set_title('MSE（越低越好）')
+    ax1.tick_params(axis='x', rotation=30)
+    ax1.grid(True, alpha=0.3)
+    for bar in ax1.patches:
+        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
+                 f'{bar.get_height():.0f}', ha='center', va='bottom', fontsize=7)
+
+    # 右子图：RMSE + MAE
     df_melt = summary_df.melt(
-        id_vars=['模型'], value_vars=metrics,
+        id_vars=['模型'], value_vars=['RMSE', 'MAE'],
         var_name='指标', value_name='值'
     )
+    sns.barplot(data=df_melt, x='模型', y='值', hue='指标', ax=ax2)
+    ax2.set_title('RMSE & MAE（越低越好）')
+    ax2.legend(loc='upper right', fontsize=8)
+    ax2.tick_params(axis='x', rotation=30)
+    ax2.grid(True, alpha=0.3)
 
-    fig, ax = plt.subplots(figsize=(12, 6))
-    sns.barplot(data=df_melt, x='模型', y='值', hue='指标', ax=ax)
-    ax.set_title('回归模型误差对比（越低越好）')
-    ax.legend(loc='upper right', fontsize=8)
-    ax.tick_params(axis='x', rotation=30)
-    ax.grid(True, alpha=0.3)
+    fig.suptitle('回归模型误差对比', fontsize=14, y=1.01)
     fig.tight_layout()
     _savefig(fig, 'regression_metrics')
 

@@ -1727,3 +1727,4 @@
 2026-05-05 16:37:56 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_lightgbm.png
 2026-05-05 16:38:00 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_gradient_boosting.png
 2026-05-05 16:38:00 | INFO | 耗时 [分类任务总耗时]: 83.77s (1.4min)
+2026-05-27 15:50:07 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/regression_metrics.png
