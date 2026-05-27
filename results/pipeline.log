@@ -1728,3 +1728,120 @@
 2026-05-05 16:38:00 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_gradient_boosting.png
 2026-05-05 16:38:00 | INFO | 耗时 [分类任务总耗时]: 83.77s (1.4min)
 2026-05-27 15:50:07 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/regression_metrics.png
+2026-05-27 16:30:37 | INFO | 检测到 GPU: | NVIDIA-SMI 580.82.02              Driver Version: 581.15         CUDA Version: 13.0     |
+2026-05-27 16:30:37 | INFO | 计算设备: NVIDIA GPU
+2026-05-27 16:30:37 | INFO | CPU 并行核心数: 4
+2026-05-27 16:30:37 | INFO | 超参调优: 启用
+2026-05-27 16:30:37 | INFO | 步骤 1/5: 加载分类数据集 ...
+2026-05-27 16:30:37 | INFO | 正在从 OpenML 下载分类数据集 (ID=1590) ...
+2026-05-27 16:30:37 | INFO | 耗时 [下载数据集]: 0.17s (0.0min)
+2026-05-27 16:30:37 | INFO | 分类数据集: adult | 样本数=48,842 | 特征数=14
+2026-05-27 16:30:37 | INFO | 类别分布: {0: 37155, 1: 11687}
+2026-05-27 16:30:37 | INFO | 数值型特征: 5 个, 类别型特征: 9 个
+2026-05-27 16:30:37 | INFO | 正在进行数据预处理 ...
+2026-05-27 16:30:40 | INFO | 耗时 [预处理]: 2.52s (0.0min)
+2026-05-27 16:30:40 | INFO | 训练集: 39,073 样本, 测试集: 9,769 样本
+2026-05-27 16:30:40 | INFO | 大数据优化建议: []
+2026-05-27 16:30:40 | INFO | 步骤 2/5: 启用 3 种分类算法: ['logistic_regression', 'random_forest', 'xgboost']
+2026-05-27 16:30:40 | INFO | 步骤 3/5: 训练、调优与评估 ...
+2026-05-27 16:30:40 | INFO | 
+──────────────────────────────────────────────────
+  训练: logistic_regression
+2026-05-27 16:30:40 | INFO |   搜索方式=random, 候选数=10, 实际试验=10
+2026-05-27 16:30:48 | INFO | 耗时 [超参搜索]: 7.81s (0.1min)
+2026-05-27 16:30:48 | INFO |   最佳分数=0.5487, 最佳参数={'solver': 'lbfgs', 'penalty': 'l2', 'C': 1}
+2026-05-27 16:30:48 | INFO |   [logistic_regression] Acc=0.8301 | Prec=0.8199 | Rec=0.8301 | F1=0.8146 | AUC=0.8563
+2026-05-27 16:30:48 | INFO |   执行 logistic_regression 交叉验证 ...
+2026-05-27 16:30:49 | INFO | 耗时 [交叉验证 [logistic_regression]]: 1.04s (0.0min)
+2026-05-27 16:30:49 | INFO |   [logistic_regression] CV F1=0.8103 ±0.0042
+2026-05-27 16:30:49 | INFO | 
+──────────────────────────────────────────────────
+  训练: random_forest
+2026-05-27 16:30:49 | INFO |   搜索方式=random, 候选数=216, 实际试验=30
+2026-05-27 16:32:26 | INFO | 耗时 [超参搜索]: 97.58s (1.6min)
+2026-05-27 16:32:26 | INFO |   最佳分数=0.6789, 最佳参数={'n_estimators': 200, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 20}
+2026-05-27 16:32:27 | INFO |   [random_forest] Acc=0.8694 | Prec=0.8643 | Rec=0.8694 | F1=0.8638 | AUC=0.9195
+2026-05-27 16:32:27 | INFO |   执行 random_forest 交叉验证 ...
+2026-05-27 16:32:39 | INFO | 耗时 [交叉验证 [random_forest]]: 11.41s (0.2min)
+2026-05-27 16:32:39 | INFO |   [random_forest] CV F1=0.8598 ±0.0029
+2026-05-27 16:32:39 | INFO | 
+──────────────────────────────────────────────────
+  训练: xgboost
+2026-05-27 16:32:39 | INFO |   搜索方式=random, 候选数=3,888, 实际试验=30
+2026-05-27 16:32:58 | INFO | 耗时 [超参搜索]: 18.97s (0.3min)
+2026-05-27 16:32:58 | INFO |   最佳分数=0.7102, 最佳参数={'subsample': 0.8, 'reg_lambda': 0, 'reg_alpha': 0, 'n_estimators': 500, 'max_depth': 5, 'learning_rate': 0.05, 'colsample_bytree': 0.7}
+2026-05-27 16:32:58 | INFO |   [xgboost] Acc=0.8762 | Prec=0.8719 | Rec=0.8762 | F1=0.8720 | AUC=0.9302
+2026-05-27 16:32:58 | INFO |   执行 xgboost 交叉验证 ...
+2026-05-27 16:33:01 | INFO | 耗时 [交叉验证 [xgboost]]: 2.70s (0.0min)
+2026-05-27 16:33:01 | INFO |   [xgboost] CV F1=0.8713 ±0.0025
+2026-05-27 16:33:01 | INFO | 
+步骤 4/5: 生成汇总报告 ...
+2026-05-27 16:33:01 | INFO | 结果已保存: /home/yzbzzc/code/bigdata/results/reports/classification_summary.csv
+2026-05-27 16:33:01 | INFO | 结果已保存: /home/yzbzzc/code/bigdata/results/reports/classification_cv_summary.csv
+2026-05-27 16:33:01 | INFO | 步骤 5/5: 生成可视化图表 ...
+2026-05-27 16:33:01 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/confusion_matrices.png
+2026-05-27 16:33:01 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/roc_curves.png
+2026-05-27 16:33:02 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/classification_metrics.png
+2026-05-27 16:33:02 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/classification_heatmap.png
+2026-05-27 16:33:02 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/training_time.png
+2026-05-27 16:33:10 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/classification_scatter.png
+2026-05-27 16:33:10 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/error_by_class.png
+2026-05-27 16:33:10 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/error_analysis_best.png
+2026-05-27 16:33:11 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_xgboost.png
+2026-05-27 16:33:14 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_random_forest.png
+2026-05-27 16:33:17 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_logistic_regression.png
+2026-05-27 16:33:17 | INFO | 耗时 [分类任务总耗时]: 160.02s (2.7min)
+2026-05-27 16:33:17 | INFO | 步骤 1/5: 加载回归数据集 ...
+2026-05-27 16:33:17 | INFO | 正在从 OpenML 下载回归数据集 (ID=42712) ...
+2026-05-27 16:33:17 | INFO | 耗时 [下载数据集]: 0.03s (0.0min)
+2026-05-27 16:33:17 | INFO | 回归数据集: Bike_Sharing_Demand | 样本数=17,379 | 特征数=12
+2026-05-27 16:33:17 | INFO | 目标统计: mean=189.4631, std=181.3876, min=1.0000, max=977.0000
+2026-05-27 16:33:17 | INFO | 数值型特征: 5 个, 类别型特征: 7 个
+2026-05-27 16:33:17 | INFO | 正在进行数据预处理 ...
+2026-05-27 16:33:17 | INFO | 耗时 [预处理]: 0.04s (0.0min)
+2026-05-27 16:33:17 | INFO | 训练集: 13,903 样本, 测试集: 3,476 样本
+2026-05-27 16:33:17 | INFO | 大数据优化建议: []
+2026-05-27 16:33:17 | INFO | 步骤 2/5: 启用 3 种回归算法: ['linear_regression', 'random_forest', 'xgboost']
+2026-05-27 16:33:17 | INFO | 步骤 3/5: 训练、调优与评估 ...
+2026-05-27 16:33:17 | INFO | 
+──────────────────────────────────────────────────
+  训练: linear_regression
+2026-05-27 16:33:17 | INFO |   跳过调优，直接拟合 ...
+2026-05-27 16:33:17 | INFO |   [linear_regression] RMSE=138.3872 | MAE=104.2665 | R²=0.3952 | MaxErr=623.8361
+2026-05-27 16:33:17 | INFO |   执行 linear_regression 交叉验证 ...
+2026-05-27 16:33:17 | INFO | 耗时 [交叉验证 [linear_regression]]: 0.16s (0.0min)
+2026-05-27 16:33:17 | INFO |   [linear_regression] CV R²=0.3945 ±0.0112
+2026-05-27 16:33:17 | INFO | 
+──────────────────────────────────────────────────
+  训练: random_forest
+2026-05-27 16:33:17 | INFO |   搜索方式=random, 候选数=48, 实际试验=30
+2026-05-27 16:33:43 | INFO | 耗时 [超参搜索]: 25.18s (0.4min)
+2026-05-27 16:33:43 | INFO |   最佳分数=-4564.7877, 最佳参数={'n_estimators': 200, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 30}
+2026-05-27 16:33:43 | INFO |   [random_forest] RMSE=60.6875 | MAE=40.0786 | R²=0.8837 | MaxErr=375.3405
+2026-05-27 16:33:43 | INFO |   执行 random_forest 交叉验证 ...
+2026-05-27 16:33:47 | INFO | 耗时 [交叉验证 [random_forest]]: 4.25s (0.1min)
+2026-05-27 16:33:47 | INFO |   [random_forest] CV R²=0.8804 ±0.0055
+2026-05-27 16:33:47 | INFO | 
+──────────────────────────────────────────────────
+  训练: xgboost
+2026-05-27 16:33:47 | INFO |   搜索方式=random, 候选数=3,888, 实际试验=30
+2026-05-27 16:33:58 | INFO | 耗时 [超参搜索]: 10.51s (0.2min)
+2026-05-27 16:33:58 | INFO |   最佳分数=-1663.2519, 最佳参数={'subsample': 0.7, 'reg_lambda': 1, 'reg_alpha': 0.1, 'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.1, 'colsample_bytree': 0.8}
+2026-05-27 16:33:58 | INFO |   [xgboost] RMSE=37.5654 | MAE=23.2057 | R²=0.9554 | MaxErr=440.6033
+2026-05-27 16:33:58 | INFO |   执行 xgboost 交叉验证 ...
+2026-05-27 16:33:59 | INFO | 耗时 [交叉验证 [xgboost]]: 1.55s (0.0min)
+2026-05-27 16:33:59 | INFO |   [xgboost] CV R²=0.9551 ±0.0027
+2026-05-27 16:33:59 | INFO | 
+步骤 4/5: 生成汇总报告 ...
+2026-05-27 16:33:59 | INFO | 结果已保存: /home/yzbzzc/code/bigdata/results/reports/regression_summary.csv
+2026-05-27 16:33:59 | INFO | 结果已保存: /home/yzbzzc/code/bigdata/results/reports/regression_cv_summary.csv
+2026-05-27 16:33:59 | INFO | 步骤 5/5: 生成可视化图表 ...
+2026-05-27 16:34:00 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/regression_predictions.png
+2026-05-27 16:34:00 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/residual_distributions.png
+2026-05-27 16:34:01 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/regression_metrics.png
+2026-05-27 16:34:01 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/regression_heatmap.png
+2026-05-27 16:34:01 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/training_time.png
+2026-05-27 16:34:01 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_xgboost.png
+2026-05-27 16:34:05 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_random_forest.png
+2026-05-27 16:34:05 | INFO |  图表已保存: /home/yzbzzc/code/bigdata/results/figures/feature_importance_linear_regression.png
+2026-05-27 16:34:05 | INFO | 耗时 [回归任务总耗时]: 47.81s (0.8min)

@@ -43,27 +43,13 @@ FIGURE_FORMAT = 'png'
 
 # ── 算法启用开关 ──
 ENABLED_CLASSIFIERS = [
-    'logistic_regression',
-    'knn',
-    'decision_tree',
-    'random_forest',
-    'gradient_boosting',
-    'xgboost',
-    'lightgbm',
-    'naive_bayes',
-    'mlp',
-    'sgd_classifier',
+    'logistic_regression',   # 线性基线
+    'random_forest',         # Bagging 集成
+    'xgboost',               # Boosting 集成
 ]
 
 ENABLED_REGRESSORS = [
-    'linear_regression',
-    'ridge',
-    'lasso',
-    'elasticnet',
-    'decision_tree',
-    'random_forest',
-    'gradient_boosting',
-    'xgboost',
-    'lightgbm',
-    'knn',
+    'linear_regression',     # 线性基线
+    'random_forest',         # Bagging 集成
+    'xgboost',               # Boosting 集成
 ]
